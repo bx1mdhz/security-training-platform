@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Training simulation{% endblock %}
+{% block content %}
+<h2>⚠️ This was a TRAINING SIMULATION</h2>
+<p>You clicked a link in a <strong>simulated phishing email</strong>
+(template: <strong>{{ template_name }}</strong>). This was a training
+exercise for your own company — no real password or data was collected, and
+nothing bad happened.</p>
+<p>{% if employee %}Employee: <strong>{{ employee.name }}</strong>
+({{ employee.department }}){% endif %}</p>
+<h3>What to remember next time</h3>
+<ul>
+  <li>Stop when an email creates urgency ("24 hours", "account locked").</li>
+  <li>Check the real sender address, not just the display name.</li>
+  <li>Hover over links before clicking — if the address does not match the
+  company, do not click.</li>
+  <li>Never enter your password from a link in an email. Go to the official
+  website yourself.</li>
+  <li>Report suspicious emails to your IT team.</li>
+</ul>
+<p>Your click has been recorded in the local training dashboard so your
+trainer can see who needs more practice. <a href="{{ url_for('lesson', lesson_id='phishing') }}">Read the phishing lesson →</a></p>
+{% endblock %}

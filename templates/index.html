@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Lessons{% endblock %}
+{% block content %}
+<h2>Security lessons — Leçons de sécurité</h2>
+<p>Short lessons in French and English. Read a lesson, then take its
+5-question quiz. Pass mark: 60%.</p>
+<p>
+  <a href="{{ url_for('index', lang='en') }}">English</a> |
+  <a href="{{ url_for('index', lang='fr') }}">Français</a>
+</p>
+<table>
+  <tr><th>Lesson / Leçon</th><th>Time</th><th></th></tr>
+  {% for lesson in lessons %}
+  <tr>
+    <td><strong>{{ lesson.title(lang) }}</strong><br>
+      <small>{{ lesson.title_en }} / {{ lesson.title_fr }}</small></td>
+    <td>{{ lesson.duration_min }} min</td>
+    <td><a href="{{ url_for('lesson', lesson_id=lesson.id, lang=lang) }}">Read</a> |
+        <a href="{{ url_for('quiz', lesson_id=lesson.id, lang=lang) }}">Quiz</a></td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>Demo data</h3>
+<p>{{ employees|length }} demo employee(s) loaded. All demo data uses
+<code>example.ma</code> addresses.</p>
+<form method="post" action="{{ url_for('seed_demo') }}">
+  <button type="submit">Load demo data (8 employees, quiz attempts, phishing sims)</button>
+</form>
+{% endblock %}

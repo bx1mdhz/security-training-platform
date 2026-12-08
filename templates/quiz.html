@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Quiz — {{ lesson.title(lang) }}{% endblock %}
+{% block content %}
+<h2>Quiz: {{ lesson.title(lang) }}</h2>
+<p>5 questions. Pass mark: 60%. Choose your name so the score is recorded.</p>
+<form method="post" action="{{ url_for('quiz', lesson_id=lesson.id, lang=lang) }}">
+  <label>Your name (demo employee):
+    <select name="employee_id" required>
+      <option value="">— choose —</option>
+      {% for e in employees %}
+      <option value="{{ e.id }}">{{ e.name }} ({{ e.department }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% for q in questions %}
+  {% set qi = loop.index0 %}
+  <fieldset>
+    <legend><strong>{{ loop.index }}.</strong> {{ q.question(lang) }}</legend>
+    {% for opt in q.options(lang) %}
+    <label><input type="radio" name="q{{ qi }}" value="{{ loop.index0 }}" required> {{ opt }}</label><br>
+    {% endfor %}
+  </fieldset>
+  {% endfor %}
+  <button type="submit">Submit answers</button>
+</form>
+<p><a href="{{ url_for('lesson', lesson_id=lesson.id, lang=lang) }}">← Back to the lesson</a></p>
+{% endblock %}

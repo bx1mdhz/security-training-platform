@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Admin dashboard — scores</h2>
+
+<h3>Per-department scores</h3>
+<table>
+  <tr><th>Department</th><th>Employees</th><th>Quizzes taken</th><th>Average score</th></tr>
+  {% for d in departments %}
+  <tr><td>{{ d.department }}</td><td>{{ d.employees }}</td><td>{{ d.quizzes_taken }}</td><td>{{ d.avg_percent }}%</td></tr>
+  {% endfor %}
+</table>
+
+<h3>Per-employee scores</h3>
+<table>
+  <tr><th>Employee</th><th>Department</th><th>Quizzes taken</th><th>Average score</th><th>Best score</th></tr>
+  {% for e in employees %}
+  <tr><td>{{ e.name }}</td><td>{{ e.department }}</td><td>{{ e.quizzes_taken }}</td><td>{{ e.avg_percent }}%</td><td>{{ e.best_percent }}%</td></tr>
+  {% endfor %}
+</table>
+
+<h3>Simulated phishing (training only, local demo)</h3>
+<p>Simulations sent: <strong>{{ overall.sent }}</strong> — clicks:
+<strong>{{ overall.clicked }}</strong> ({{ overall.click_rate }}% click rate).
+A high click rate means more training is needed.</p>
+<table>
+  <tr><th>Template</th><th>Sent</th><th>Clicked</th></tr>
+  {% for t in per_template %}
+  <tr><td>{{ t.template_id }}</td><td>{{ t.sent }}</td><td>{{ t.clicked }}</td></tr>
+  {% endfor %}
+</table>
+
+<h3>Recent quiz attempts</h3>
+<table>
+  <tr><th>Employee</th><th>Lesson</th><th>Score</th><th>Date</th></tr>
+  {% for a in attempts[:20] %}
+  <tr><td>#{{ a.employee_id }}</td><td>{{ a.lesson_id }}</td><td>{{ a.score }}/{{ a.total }} ({{ a.percent }}%)</td><td>{{ a.created_at }}</td></tr>
+  {% endfor %}
+</table>
+<p><a href="{{ url_for('report') }}">Download the Markdown progress report →</a></p>
+{% endblock %}

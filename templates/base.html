@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Security Training{% endblock %} — Employee Security Training Platform</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>🛡️ Employee Security Training Platform</h1>
+  <nav>
+    <a href="{{ url_for('index') }}">Lessons</a> |
+    <a href="{{ url_for('dashboard') }}">Dashboard</a> |
+    <a href="{{ url_for('phishing_page') }}">Phishing simulations</a> |
+    <a href="{{ url_for('report') }}">Report</a>
+  </nav>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <p>⚠️ <strong>Legal warning:</strong> simulated phishing is training for
+  your <strong>own staff only</strong>, and only with <strong>written
+  permission</strong> from the company. This tool only generates the simulated
+  email content and tracks clicks in a local demo — it does <strong>not</strong>
+  send any email. Every simulated email is clearly labelled
+  <strong>TRAINING SIMULATION</strong>.</p>
+  <p><img src="{{ url_for('static', filename='signature.svg') }}" alt="Signature — KADIM Mohamed" style="max-width:220px"></p>
+  <p><strong>BY: KADIM Mohamed</strong></p>
+</footer>
+</body>
+</html>

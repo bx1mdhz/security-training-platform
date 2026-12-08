@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Phishing simulations{% endblock %}
+{% block content %}
+<h2>Simulated phishing — training only</h2>
+<p>⚠️ <strong>Only for your own staff, only with written permission from the
+company.</strong> This tool only generates the simulated email content and
+tracks clicks in a local demo — it does <strong>not send any email</strong>.
+Every simulated email is clearly labelled
+<strong>TRAINING SIMULATION</strong>.</p>
+
+{% if message %}<p><strong>{{ message }}</strong></p>{% endif %}
+
+<h3>Create a simulation (demo)</h3>
+<form method="post" action="{{ url_for('phishing_page') }}">
+  <label>Template:
+    <select name="template_id">
+      {% for t in templates %}
+      <option value="{{ t.id }}">{{ t.name_en }} — {{ t.name_fr }} ({{ t.difficulty }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Employee (demo):
+    <select name="employee_id">
+      {% for e in employees %}
+      <option value="{{ e.id }}">{{ e.name }} ({{ e.department }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Language:
+    <select name="lang">
+      <option value="en">English</option>
+      <option value="fr">Français</option>
+    </select>
+  </label>
+  <button type="submit">Generate simulation</button>
+</form>
+
+{% if preview_body %}
+<h3>Preview — what the simulated email looks like</h3>
+<p><strong>Subject:</strong> {{ preview_subject }}</p>
+<pre>{{ preview_body }}</pre>
+<p><small>Demo click link inside the email points to this local platform only
+(http://127.0.0.1:3131/sim/click/...). No real email was sent.</small></p>
+{% endif %}
+
+<h3>Simulations so far</h3>
+<table>
+  <tr><th>#</th><th>Template</th><th>Employee</th><th>Department</th><th>Clicked?</th><th>Date</th></tr>
+  {% for s in sims %}
+  <tr><td>{{ s.id }}</td><td>{{ s.template_id }}</td><td>{{ s.employee_name }}</td><td>{{ s.department }}</td><td>{% if s.clicked %}❌ Yes ({{ s.clicked_at }}){% else %}✅ No{% endif %}</td><td>{{ s.created_at }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

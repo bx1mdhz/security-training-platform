@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ lesson.title(lang) }}{% endblock %}
+{% block content %}
+<h2>{{ lesson.title(lang) }}</h2>
+<p><small>{{ lesson.duration_min }} min — {{ lesson.title_en }} / {{ lesson.title_fr }}</small></p>
+<p>
+  <a href="{{ url_for('lesson', lesson_id=lesson.id, lang='en') }}">English</a> |
+  <a href="{{ url_for('lesson', lesson_id=lesson.id, lang='fr') }}">Français</a>
+</p>
+<div class="lesson-body">
+  {{ lesson.body_html(lang) | safe }}
+</div>
+<p><a href="{{ url_for('quiz', lesson_id=lesson.id, lang=lang) }}"><strong>Take the 5-question quiz →</strong></a></p>
+<p><a href="{{ url_for('index', lang=lang) }}">← Back to lessons</a></p>
+{% endblock %}

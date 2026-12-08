@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Quiz result — {{ lesson.title(lang) }}{% endblock %}
+{% block content %}
+<h2>Quiz result: {{ lesson.title(lang) }}</h2>
+{% if employee %}
+<p>Employee: <strong>{{ employee.name }}</strong> ({{ employee.department }})</p>
+{% endif %}
+<p><strong>Score: {{ result.score }}/{{ result.total }} ({{ result.percent }}%)</strong> —
+{% if result.passed() %}✅ PASS{% else %}❌ FAIL — pass mark is 60%. Read the lesson again and retry.{% endif %}</p>
+{% for q in questions %}
+<div class="question-result">
+  <p><strong>{{ loop.index }}.</strong> {{ q.question(lang) }}</p>
+  <p>{% if result.details[loop.index0].correct %}✅ Correct{% else %}❌ Wrong — correct answer: <strong>{{ q.options(lang)[result.details[loop.index0].correct_answer] }}</strong>{% endif %}</p>
+  <p><small>{{ q.explanation(lang) }}</small></p>
+</div>
+{% endfor %}
+<p><a href="{{ url_for('lesson', lesson_id=lesson.id, lang=lang) }}">Read the lesson again</a> |
+<a href="{{ url_for('dashboard') }}">See the dashboard</a> |
+<a href="{{ url_for('index', lang=lang) }}">All lessons</a></p>
+{% endblock %}
